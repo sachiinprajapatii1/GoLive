@@ -5,7 +5,7 @@ plugins {
 
 android {
     namespace = "com.sachin.golive"
-    compileSdk = 34
+    compileSdk = 35
 
     defaultConfig {
         applicationId = "com.sachin.golive"
