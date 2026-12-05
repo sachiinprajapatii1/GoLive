@@ -207,7 +207,7 @@ class MainActivity : ComponentActivity() {
         val brb by StreamService.brbOn.collectAsState()
         val muted by StreamService.micMuted.collectAsState()
         val recPath by StreamService.recordingPath.collectAsState()
-        val liveAudio by StreamService.audioMode.collectAsState()
+        val liveAudio by StreamService.liveAudioMode.collectAsState()
         val busy = st == StreamState.LIVE || st == StreamState.CONNECTING
 
         Column(

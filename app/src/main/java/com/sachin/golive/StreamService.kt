@@ -59,7 +59,7 @@ class StreamService : Service(), ConnectChecker {
         val brbOn = MutableStateFlow(false)
         val micMuted = MutableStateFlow(false)
         val recordingPath = MutableStateFlow("")
-        val audioMode = MutableStateFlow(AudioMode.MIC)
+        val liveAudioMode = MutableStateFlow(AudioMode.MIC)
 
         @Volatile
         var instance: StreamService? = null
@@ -170,7 +170,7 @@ class StreamService : Service(), ConnectChecker {
                 mixSource != null -> AudioMode.MIX
                 else -> AudioMode.INTERNAL
             }
-            audioMode.value = currentAudioMode
+            liveAudioMode.value = currentAudioMode
 
             val fps = if (turbo) minOf(preset.fps, 30) else preset.fps
             val kbps = Prefs.bitrateKbps(this)
@@ -363,7 +363,7 @@ class StreamService : Service(), ConnectChecker {
             micSource = newMic
             mixSource = newMix
             currentAudioMode = if (newMic != null) AudioMode.MIC else if (newMix != null) AudioMode.MIX else AudioMode.INTERNAL
-            audioMode.value = currentAudioMode
+            liveAudioMode.value = currentAudioMode
             Prefs.setAudio(this, currentAudioMode)
             applyVolumes()
             // keep the mute state (e.g. during BRB) on the new source; Game-only has no mic to mute

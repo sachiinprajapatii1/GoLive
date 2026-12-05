@@ -1,4 +1,6 @@
-*.iml
+git add -A
+git commit -m "Fix audioMode name clash"
+git push*.iml
 .gradle/
 build/
 local.properties
